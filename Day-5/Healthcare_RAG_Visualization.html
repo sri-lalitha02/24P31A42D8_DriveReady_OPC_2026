@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare RAG – Workflow Visualization</title>
+<style>
+:root{--bg:#081322;--card:#12243a;--fg:#edf5ff;--muted:#a9bdd2;--a:#39b7a5;--b:#6ba8ff;--c:#b58cff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#07111f,#10243b);color:var(--fg);font-family:Arial,sans-serif;line-height:1.5}
+main{max-width:1000px;margin:auto;padding:40px 20px}h1{text-align:center;font-size:clamp(28px,5vw,46px)}.sub{text-align:center;color:var(--muted);margin-bottom:32px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid #294665;border-radius:16px;padding:20px;min-height:150px;transition:.25s}
+.step:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 12px 30px #0005}
+.num{color:var(--a);font-weight:bold;font-size:13px;letter-spacing:1px}.step h2{font-size:19px;margin:8px 0}.step p{color:var(--muted);font-size:14px}
+.arrow{text-align:center;color:var(--a);font-size:28px;margin:8px}
+.panel{margin-top:28px;background:#102d35;border:1px solid #28665f;border-radius:16px;padding:22px}
+.panel h2{margin-top:0}.warning{color:#ffe2a8;font-size:14px}
+button{background:var(--a);color:#06201c;border:0;padding:11px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+#demo{margin-top:14px;background:#081b28;border-radius:12px;padding:16px;min-height:80px}
+</style></head>
+<body><main>
+<h1>Healthcare Assistant – RAG</h1>
+<p class="sub">Retrieval-Augmented Generation · Day 05 Workshop</p>
+<div class="flow">
+<div class="step"><div class="num">STEP 01</div><h2>Upload Healthcare PDF</h2><p>Load a trusted healthcare information document as the knowledge source.</p></div>
+<div class="step"><div class="num">STEP 02</div><h2>Extract Text / OCR</h2><p>PyMuPDF extracts digital text. Tesseract OCR helps read scanned pages.</p></div>
+<div class="step"><div class="num">STEP 03</div><h2>Chunking</h2><p>Split long text into smaller overlapping passages for retrieval.</p></div>
+<div class="step"><div class="num">STEP 04</div><h2>Embeddings</h2><p>Sentence Transformers convert each passage into a numerical vector.</p></div>
+<div class="step"><div class="num">STEP 05</div><h2>FAISS Vector Search</h2><p>Store vectors and retrieve passages most similar to a user's question.</p></div>
+<div class="step"><div class="num">STEP 06</div><h2>Groq LLM</h2><p>Send the retrieved passages and question to the language model.</p></div>
+<div class="step"><div class="num">STEP 07</div><h2>Grounded Answer</h2><p>Generate a concise response using the retrieved document context.</p></div>
+<div class="step"><div class="num">STEP 08</div><h2>Show Retrieved Sources</h2><p>Display chunk identifiers so the answer can be traced to retrieved text.</p></div>
+</div>
+<div class="panel"><h2>Try the workflow</h2><p>Example question: “How many hours of sleep do adults generally need?”</p>
+<button onclick="runDemo()">Show RAG steps</button><div id="demo">Click the button to walk through the retrieval and answer-generation process.</div></div>
+<div class="panel"><h2>Safety note</h2><p class="warning">This is an educational demonstration, not a medical device. It does not diagnose conditions or prescribe treatment. Retrieved content may be incomplete or inaccurate. For personal medical concerns, consult a qualified healthcare professional. For emergencies, seek immediate medical attention.</p></div>
+</main>
+<script>
+function runDemo(){
+const steps=[
+"1. The question is received: “How many hours of sleep do adults generally need?”",
+"2. The embedding model converts the question into a vector.",
+"3. FAISS searches the stored healthcare-document vectors for similar passages.",
+"4. The most relevant text chunks are added to the prompt as context.",
+"5. Groq generates an answer using that context.",
+"6. Example answer from the sample document: “Many adults generally need around 7 to 9 hours of sleep each night.”"
+];
+let i=0,el=document.getElementById('demo');el.textContent=steps[i];
+let timer=setInterval(()=>{i++;if(i>=steps.length){clearInterval(timer);return;}el.textContent=steps[i];},1200);
+}
+</script></body></html>
