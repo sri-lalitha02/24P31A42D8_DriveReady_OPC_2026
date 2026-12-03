@@ -1,0 +1,84 @@
+Healthcare Reference Starter
+General health information for a learning/demo RAG project
+
+Important scope and safety note
+This document contains general educational information only. It is not a medical record, diagnosis,
+prescription, or substitute for advice from a qualified healthcare professional. The demo assistant must not
+diagnose conditions, recommend medicines or dosages, or tell someone to delay urgent care.
+
+1. Everyday health habits
+Healthy routines can support overall well-being. Helpful habits include eating a varied and balanced diet,
+drinking safe water, being physically active according to one's abilities, getting sufficient sleep, and
+avoiding tobacco. Individual needs differ by age, pregnancy status, disability, medical history, and other
+circumstances. People with specific health concerns should ask a qualified health professional for advice
+suited to them.
+
+2. Hand hygiene
+Clean hands help reduce the spread of germs. Wash hands with soap and water, especially before
+preparing or eating food, after using the toilet, after coughing or sneezing, and when hands are visibly
+dirty. Rub all hand surfaces, including palms, backs of hands, between fingers, and under nails, then rinse
+and dry. If soap and water are not available and hands are not visibly dirty, an alcohol-based hand rub can
+be used according to its product instructions.
+
+3. Physical activity
+Regular physical activity can benefit physical and mental health. The appropriate amount and type of
+activity depend on a person's age, abilities, and health status. Start at a comfortable level and increase
+gradually when appropriate. Anyone with symptoms, a known medical condition, or concerns about
+starting exercise should seek guidance from a healthcare professional.
+
+4. When to seek urgent help
+A general-purpose chatbot cannot reliably assess emergencies. If someone may be experiencing a
+life-threatening problem—such as severe difficulty breathing, severe chest pain, loss of consciousness,
+signs of stroke, uncontrolled heavy bleeding, or a serious injury—tell them to contact local emergency
+services or go to the nearest emergency department immediately. Do not keep asking routine questions,
+do not wait for human approval inside the demo workflow, and do not suggest that the chatbot can rule out
+danger.
+
+5. What the demo assistant should do
+•
+•
+•
+
+Answer general questions only when the answer is supported by the reference documents.
+
+•
+•
+
+Never diagnose, prescribe, recommend a dose, or change a person's existing treatment.
+
+•
+
+Collect only the minimum information needed for a service request, and obtain human approval before
+confirming it.
+
+Say when the reference documents do not contain enough information; do not invent an answer.
+Encourage users to contact a qualified healthcare professional for personal symptoms or treatment
+decisions.
+
+Route possible emergencies to an immediate safety message rather than ordinary appointment
+approval.
+
+6. Sample FAQ prompts for retrieval testing
+Q: Why is handwashing important?
+
+A: Hand hygiene helps reduce the spread of germs.
+Q: What are examples of healthy everyday habits?
+A: A varied diet, safe water, suitable physical activity, sufficient sleep, and avoiding tobacco can support
+well-being.
+Q: Can this assistant diagnose my symptoms?
+A: No. It provides general educational information and cannot diagnose or replace a healthcare
+professional.
+Q: What should I do if someone has severe difficulty breathing?
+A: Seek emergency medical help immediately. Do not wait for this assistant or for routine approval.
+
+Sources for later verification and expansion
+World Health Organization (WHO), Healthy diet: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+World Health Organization (WHO), Physical activity: https://www.who.int/news-room/fact-sheets/detail/physical-activity
+World Health Organization (WHO), Hand hygiene: https://www.who.int/health-topics/hand-hygiene
+This starter is a simplified educational summary. Check the linked WHO pages for current, complete guidance before
+expanding the knowledge base.
+
+Prepared as starter reference material for a student AI-agent demonstration. Review and replace content with current, locally
+appropriate, institution-approved material before real-world use.
+
+
